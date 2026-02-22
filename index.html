@@ -1,0 +1,81 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EliteTrainerPokedex</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="kalos-shell">
+    <header class="top">
+      <h1 id="appTitle">EliteTrainerPokedex</h1>
+      <p id="appSubtitle">Search any Pokemon by name or National Dex number.</p>
+    </header>
+
+    <section class="controls">
+      <div class="language-picker">
+        <label for="languageSelect" id="languageLabel">Language</label>
+        <select id="languageSelect">
+          <option value="es">Español</option>
+          <option value="en" selected>English</option>
+          <option value="fr">Français</option>
+        </select>
+      </div>
+      <form id="searchForm" autocomplete="off">
+        <input id="searchInput" list="pokemonSuggestions" type="text" placeholder="e.g. Bulbasaur, 1, 650" />
+        <datalist id="pokemonSuggestions"></datalist>
+        <button id="searchBtn" type="submit">Search</button>
+      </form>
+      <div class="nav-buttons">
+        <button id="prevBtn" type="button">Previous</button>
+        <button id="nextBtn" type="button">Next</button>
+      </div>
+    </section>
+
+    <section class="card" id="card">
+      <p class="status" id="status">Loading National Dex...</p>
+
+      <div class="identity">
+        <span id="kalosNo" class="badge">Dex No. ---</span>
+        <span id="nationalNo" class="badge">Total Pokemon: ---</span>
+      </div>
+
+      <h2 id="name">---</h2>
+
+      <div class="sprite-wrap">
+        <img id="sprite" alt="Pokemon sprite" />
+      </div>
+
+      <div class="types" id="types"></div>
+
+      <section class="neighbors">
+        <article class="neighbor-card">
+          <h3 id="prevCardTitle">Previous</h3>
+          <img id="prevPreviewImg" alt="Previous Pokemon preview" />
+          <p id="prevPreviewNumber">#----</p>
+          <p id="prevPreviewName">---</p>
+        </article>
+        <article class="neighbor-card">
+          <h3 id="nextCardTitle">Next</h3>
+          <img id="nextPreviewImg" alt="Next Pokemon preview" />
+          <p id="nextPreviewNumber">#----</p>
+          <p id="nextPreviewName">---</p>
+        </article>
+      </section>
+
+      <div class="panel">
+        <h3 id="abilitiesTitle">Abilities</h3>
+        <ul id="abilities"></ul>
+      </div>
+
+      <div class="panel">
+        <h3 id="statsTitle">Base Stats</h3>
+        <ul id="stats"></ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
